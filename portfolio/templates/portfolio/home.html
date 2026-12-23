@@ -1,0 +1,388 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nurmamatov Aktilek | Python Developer</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080d20;
+    color: white;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #080d20ee;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #49318b;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #258cff, #df37ff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #df48ff;
+}
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    padding: 70px 9%;
+    background:
+        radial-gradient(circle at 80% 45%, #6326b940, transparent 35%),
+        radial-gradient(circle at 15% 20%, #1354a540, transparent 35%);
+}
+
+.hero-text {
+    max-width: 650px;
+}
+
+.tag {
+    color: #67aaff;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.gradient {
+    background: linear-gradient(90deg, #258cff, #ad46ff, #ff39c5);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: #bac5df;
+    line-height: 1.8;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 27px;
+    margin: 5px;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #176dff, #9b35ef, #ed35bc);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px #963bff80;
+}
+
+.avatar {
+    width: 440px;
+    max-width: 100%;
+    border-radius: 30px;
+    overflow: hidden;
+    border: 2px solid #963bff;
+    box-shadow: 0 0 45px #713bff70;
+    animation: float 4s ease-in-out infinite;
+}
+
+.avatar img {
+    width: 100%;
+    display: block;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-13px); }
+}
+
+section {
+    padding: 85px 9%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 45px;
+}
+
+.about {
+    background: #101831;
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    color: #c5cde0;
+    line-height: 1.9;
+    font-size: 18px;
+}
+
+.skills {
+    background: #080d20;
+    text-align: center;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.skill-card {
+    padding: 28px 15px;
+    background: #111b38;
+    border: 1px solid #713bcb;
+    border-radius: 18px;
+    font-size: 19px;
+    transition: .3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    border-color: #ed45d4;
+    box-shadow: 0 0 25px #8f39e855;
+}
+
+.projects {
+    background: #101831;
+}
+
+.project-card {
+    max-width: 650px;
+    margin: auto;
+    padding: 35px;
+    background: #172343;
+    border: 1px solid #8346e4;
+    border-radius: 22px;
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 35px #722fff40;
+}
+
+.project-card h3 {
+    font-size: 26px;
+    margin-bottom: 15px;
+    color: #c68aff;
+}
+
+.project-card p {
+    color: #c5cde0;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.contact {
+    text-align: center;
+    background: #080d20;
+}
+
+.contact p {
+    color: #c5cde0;
+    margin: 15px;
+    font-size: 18px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #101831;
+    color: #9ba9c6;
+    border-top: 1px solid #49318b;
+}
+
+@media(max-width: 850px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .avatar {
+        width: 380px;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 13px;
+    }
+}
+
+@media(max-width: 500px) {
+    header {
+        flex-direction: column;
+        gap: 17px;
+    }
+
+    nav a {
+        margin: 0 7px;
+    }
+
+    .hero {
+        padding: 55px 6%;
+    }
+
+    .section-title {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">AKTILEK.</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+
+    <div class="hero-text">
+        <div class="tag">Hello! Welcome to my portfolio 👋</div>
+
+        <h1>
+            Nurmamatov<br>
+            <span class="gradient">Aktilek</span>
+        </h1>
+
+        <h2>Junior Python Developer</h2>
+
+        <p>
+            I create modern websites and web applications
+            using Python, Django and modern technologies.
+            Welcome to my personal portfolio!
+        </p>
+
+        <a href="#projects" class="btn">My Projects →</a>
+        <a href="#contact" class="btn">Contact Me</a>
+    </div>
+
+    <div class="avatar">
+        <img src="{% static 'portfolio/avatar.png' %}"
+             alt="3D Python Developer Avatar">
+    </div>
+
+</section>
+
+<section class="about" id="about">
+    <h2 class="section-title">
+        About <span class="gradient">Me</span>
+    </h2>
+
+    <div class="about-content">
+        <p>
+            My name is Nurmamatov Aktilek.
+            I am a beginner Python Developer from
+            Jalal-Abad, Kyrgyzstan.
+        </p>
+
+        <p>
+            I studied Python programming at Okurmen
+            for 3 months. I enjoy creating websites,
+            learning new technologies and improving
+            my programming skills.
+        </p>
+    </div>
+</section>
+
+<section class="skills" id="skills">
+    <h2 class="section-title">
+        My <span class="gradient">Skills</span>
+    </h2>
+
+    <div class="skills-grid">
+        <div class="skill-card">🐍 Python</div>
+        <div class="skill-card">🌐 Django</div>
+        <div class="skill-card">⚙️ Django REST Framework</div>
+        <div class="skill-card">💻 HTML</div>
+        <div class="skill-card">🎨 CSS</div>
+        <div class="skill-card">🔌 REST API</div>
+    </div>
+</section>
+
+<section class="projects" id="projects">
+    <h2 class="section-title">
+        My <span class="gradient">Projects</span>
+    </h2>
+
+    <div class="project-card">
+        <h3>🍔 AKTILEK FOOD</h3>
+
+        <p>
+            Restaurant website developed with Django.
+            It includes a food menu, shopping cart,
+            order form, admin panel and API.
+        </p>
+
+        <a href="https://aktilek-food.onrender.com/"
+           target="_blank" class="btn">
+            Visit Project →
+        </a>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <h2 class="section-title">
+        Contact <span class="gradient">Me</span>
+    </h2>
+
+    <p>📞 +996 502 483 959</p>
+    <p>📍 Jalal-Abad, Kyrgyzstan</p>
+    <p>🌍 English: Intermediate</p>
+
+    <a href="tel:+996502483959" class="btn">
+        Call Me
+    </a>
+</section>
+
+<footer>
+    <p>© 2026 Nurmamatov Aktilek | Python Developer</p>
+</footer>
+
+</body>
+</html>
